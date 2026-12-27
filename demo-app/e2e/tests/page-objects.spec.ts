@@ -43,6 +43,7 @@ base.describe("Page object sözleşmesi (statik)", () => {
 test.describe("Page object eylem ve doğrulamaları", () => {
   test("adet alanı, menü gezintisi ve sepet sayfasındaki sayaç", async ({ catalogPage, cartPage }) => {
     await catalogPage.goto();
+    await catalogPage.expectOpened();
     await catalogPage.setQuantity("P-002", 3);
     await catalogPage.addToCart("P-002", 2);
     await catalogPage.openCart();
@@ -50,6 +51,7 @@ test.describe("Page object eylem ve doğrulamaları", () => {
     await cartPage.expectLineTotal("P-002", "30,00 TL");
     await cartPage.expectCartCount(2);
     await catalogPage.openFromMenu();
+    await catalogPage.expectOpened();
     await catalogPage.expectCartCount(2);
   });
 
@@ -85,11 +87,14 @@ test.describe("Page object eylem ve doğrulamaları", () => {
 
   test("expect* metotları yanlış değerde assertion hatasıyla kırmızı olur", async ({ catalogPage, cartPage }) => {
     // Her yanlış doğrulama expect.timeout (5 sn) kadar bekler.
-    test.setTimeout(40_000);
+    test.setTimeout(45_000);
     await catalogPage.goto();
     await catalogPage.addToCart("P-001", 7);
     await cartPage.goto();
     await cartPage.expectLineQuantity("P-001", 7);
+    // Sepet sayfasındayken "katalog açık" doğrulaması adres kontrolünde assertion ile kalır.
+    const opened = await assertionFailure(catalogPage.expectOpened());
+    expect(opened).toMatch(/expect\(.*\)\..*failed/);
     const free = await assertionFailure(cartPage.expectFreeQuantity("P-001", 99));
     expect(free).toMatch(/expect\(.*\)\..*failed/);
     expect(free).toContain("cart-line-free-P-001");

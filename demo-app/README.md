@@ -200,7 +200,7 @@ değiştiğinde `toolchain/e2e-deps/eslint.config.js` de güncellenmelidir).
 | Sınıf | Eylemler | Doğrulamalar |
 |---|---|---|
 | `LoginPage` | `goto()`, `login(kullaniciAdi, parola)`, `logout()` | `expectLoggedIn(bayiAdi)`, `expectLoginError(mesaj)`, `expectOnLoginPage()` |
-| `CatalogPage` | `goto()`, `openFromMenu()`, `setQuantity(kod, adet)`, `addToCart(kod, adet)` (adedi yazar, "Sepete ekle"ye basar, sepet isteğini bekler), `openCart()` | `expectProductVisible(kod)`, `expectProductPrice(kod, tutar)`, `expectCampaign(kod, kampanyaAdi)`, `expectCartCount(n)` |
+| `CatalogPage` | `goto()`, `openFromMenu()`, `setQuantity(kod, adet)`, `addToCart(kod, adet)` (adedi yazar, "Sepete ekle"ye basar, sepet isteğini bekler), `openCart()` | `expectOpened()` (adres /katalog + ürün listesi), `expectProductVisible(kod)`, `expectProductPrice(kod, tutar)`, `expectCampaign(kod, kampanyaAdi)`, `expectCartCount(n)` |
 | `CartPage` | `goto()`, `removeProduct(kod)`, `checkout()` | `expectLineQuantity(kod, adet)`, `expectFreeQuantity(kod, adet)`, `expectLineTotal(kod, tutar)`, `expectSubtotal(tutar)`, `expectDiscount(tutar)`, `expectTotal(tutar)`, `expectMinOrderWarning(metin)` (içerir), `expectNoMinOrderWarning()`, `expectCheckoutEnabled()`, `expectCheckoutDisabled()`, `expectProductNotInCart(kod)`, `expectEmpty()`, `expectCartCount(n)` |
 | `OrderPage` | `gotoHistory()`, `openHistory()` | `expectConfirmation()` (onay alanı + `SP-######` numarası), `expectConfirmedTotal(tutar)`, `expectConfirmedOrderInHistory()`, `expectOrderInHistory(numara)`, `expectOrderTotalInHistory(numara, tutar)`, `expectNoOrders()` |
 

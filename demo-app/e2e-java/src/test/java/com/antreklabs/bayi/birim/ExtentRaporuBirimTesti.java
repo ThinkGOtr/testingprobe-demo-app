@@ -278,6 +278,10 @@ public class ExtentRaporuBirimTesti {
     Path kok = Files.createTempDirectory("extent-birim-");
     Path rapor = kok.resolve("extent-report");
     Path kanit = kok.resolve("kanit");
+    // Test başlangıcı ekran görüntüsünden ÖNCE alınır (gerçekte görüntü test sırasında yazılır).
+    // Sonradan alınırsa dinleyici kurulumu (onExecutionStart) yavaş makinede 1 sn'yi aşınca
+    // ekranDosyasi() görüntüyü "eski koşudan" sayıp atıyordu (B18, aralıklı kırmızı).
+    long simdi = System.currentTimeMillis();
     Path kirmiziKanit = Kanit.dizin(kanit, "ExtentRaporuBirimTesti", "kirmizi");
     Files.createDirectories(kirmiziKanit);
     Files.write(kirmiziKanit.resolve(Kanit.EKRAN), PNG);
@@ -287,7 +291,7 @@ public class ExtentRaporuBirimTesti {
       d.onExecutionStart();
       boolean ilk = tekrar.startsWith("1");
       ITestResult s =
-          sonuc(ExtentRaporuBirimTesti.class, "kirmizi", ilk ? new AssertionError("ilk tekrar kaldı") : null, System.currentTimeMillis());
+          sonuc(ExtentRaporuBirimTesti.class, "kirmizi", ilk ? new AssertionError("ilk tekrar kaldı") : null, simdi);
       d.onTestStart(s);
       if (ilk) {
         d.onTestFailure(s);
@@ -595,10 +599,11 @@ public class ExtentRaporuBirimTesti {
     int test = ExtentRaporu.EN_COK_GOMULU_EKRAN / 2 + 3;
     for (int i = 1; i <= tekrar; i++) {
       Path kanit = kok.resolve("kanit").resolve("tekrar-" + i);
+      // Başlangıç ekranlardan önce (bkz. tekrarlarTekRapordaBirlesir, B18).
+      long simdi = System.currentTimeMillis();
       ekranlar(kanit, "kirmizi", test);
       ExtentRaporu d = new ExtentRaporu(rapor, kanit, i + "/" + tekrar);
       d.onExecutionStart();
-      long simdi = System.currentTimeMillis();
       for (int j = 0; j < test; j++) {
         ITestResult s = sonuc(ExtentRaporuBirimTesti.class, "kirmizi" + j, new AssertionError("x"), simdi);
         d.onTestStart(s);
