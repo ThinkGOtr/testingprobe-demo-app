@@ -53,7 +53,7 @@ suites:
     params:
       browserName: chromium
       project: chromium
-      headless: true
+      headless: false
       grep: "doğru bilgilerle giriş yapılır ve katalog açılır|AC1: Sepete ekle ürünü sepete ekler|onaylanan sipariş numarasıyla gösterilir"
       retries: 0
       workers: 1
@@ -68,7 +68,7 @@ suites:
     params:
       browserName: chromium
       project: msedge
-      headless: true
+      headless: false
       grep: "onaylanan sipariş numarasıyla gösterilir"
       retries: 0
       workers: 1

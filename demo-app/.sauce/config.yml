@@ -55,7 +55,7 @@ suites:
     params:
       browserName: chromium
       project: chromium
-      headless: true
+      headless: false
       retries: 1
       workers: 1
 
